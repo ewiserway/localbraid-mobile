@@ -25,7 +25,7 @@ The App Store and Google Play apps for LocalBraid. This is a [Capacitor](https:/
 
 ## First build on the Mac (one time)
 
-1. Install: Xcode (App Store), Android Studio, Node 24 (`brew install node@24`) and `brew install fastlane`. (Capacitor 9 uses Swift Package Manager, so no CocoaPods.)
+1. Install Xcode (Mac App Store) and Android Studio. Install [Homebrew](https://brew.sh) if `brew` isn't found (run the `echo`/`eval` lines it prints at the end), then `brew install node fastlane` (any Node 24 or newer). (Capacitor 9 uses Swift Package Manager, so no CocoaPods.)
 2. `git clone` this repo, then `npm install` and `npx cap sync`.
 3. **iOS:** `npm run ios` opens Xcode. Target **App** → Signing & Capabilities → pick your team. Add capabilities **Push Notifications** and **Associated Domains** (`applinks:localbraid.com`, `applinks:www.localbraid.com`, `applinks:beta.localbraid.com`). Run on a phone or simulator.
 4. **Android:** `npm run android` opens Android Studio. Create the upload key once (Build → Generate Signed App Bundle → Create new), save it outside the repo, then create `android/keystore.properties`:
