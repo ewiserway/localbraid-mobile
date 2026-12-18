@@ -1,0 +1,6 @@
+# Values come from fastlane/.env on Erika's Mac (gitignored). See README.
+app_identifier("com.localbraid.app")
+apple_id(ENV["APPLE_ID"])
+team_id(ENV["APPLE_TEAM_ID"])
+json_key_file(ENV["PLAY_JSON_KEY_PATH"])
+package_name("com.localbraid.app")

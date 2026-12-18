@@ -1,0 +1,25 @@
+node_modules/
+# Signing material never goes in this repo: it lives on Erika's Mac (and later GitHub secrets).
+*.p8
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+*.json.key
+play-service-account*.json
+fastlane/.env*
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+*.ipa
+*.aab
+*.apk
+.DS_Store
+ios/App/Pods/
+ios/DerivedData/
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/keystore.properties

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LocalBraid</string>
+    <string name="title_activity_main">LocalBraid</string>
+    <string name="package_name">com.localbraid.app</string>
+    <string name="custom_url_scheme">com.localbraid.app</string>
+</resources>

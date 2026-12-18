@@ -1,0 +1,36 @@
+# Run on Erika's Mac only. Keys stay on the Mac (fastlane/.env, gitignored).
+# First time:  brew install fastlane   then   cp fastlane/env.example fastlane/.env  and fill it in.
+
+def asc_key
+  app_store_connect_api_key(
+    key_id: ENV.fetch("ASC_KEY_ID"),
+    issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+    key_filepath: ENV.fetch("ASC_KEY_PATH"),
+  )
+end
+
+platform :ios do
+  desc "Build and upload to TestFlight"
+  lane :beta do
+    api_key = asc_key
+    sh("cd .. && npx cap sync ios")
+    increment_build_number(xcodeproj: "ios/App/App.xcodeproj", build_number: latest_testflight_build_number(api_key: api_key) + 1)
+    build_app(
+      project: "ios/App/App.xcodeproj",
+      scheme: "App",
+      export_method: "app-store",
+      xcargs: "-allowProvisioningUpdates",
+      output_directory: "build",
+    )
+    upload_to_testflight(api_key: api_key, skip_waiting_for_build_processing: true)
+  end
+end
+
+platform :android do
+  desc "Build a signed bundle and upload to the Play internal testing track"
+  lane :beta do
+    sh("cd .. && npx cap sync android")
+    gradle(project_dir: "android", task: "bundle", build_type: "Release")
+    upload_to_play_store(track: "internal", aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH], release_status: "draft")
+  end
+end
