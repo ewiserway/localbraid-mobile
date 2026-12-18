@@ -10,7 +10,7 @@ The App Store and Google Play apps for LocalBraid. This is a [Capacitor](https:/
 |---|---|
 | App name | LocalBraid |
 | Bundle ID / package | `com.localbraid.app` (permanent once the app is created in App Store Connect / Play Console) |
-| Loads | `https://beta.localbraid.com` now; build with `APP_URL=https://localbraid.com` at launch |
+| Loads | `https://localbraid.com` (set `APP_URL` to test another host) |
 | Capacitor | 9.2 (needs Node 24+) |
 | iOS minimum | 16.0 |
 
@@ -40,12 +40,10 @@ The App Store and Google Play apps for LocalBraid. This is a [Capacitor](https:/
 
 ## Deep links
 
-For a tapped localbraid.com link to open the app, the web app must serve two files (they go in the web repo's `public/.well-known/`):
+For a tapped localbraid.com link to open the app, the web app serves two files under `/.well-known/`:
 
-- `apple-app-site-association` (no extension, JSON): replace `TEAMID` with the Apple Team ID.
-- `assetlinks.json`: the SHA-256 fingerprints of the Play app signing key and the upload key (Play Console → Setup → App signing).
-
-Both need values that only exist after the apps are created in the stores, so they're templates for now.
+- `apple-app-site-association`: served by the web app as a server route (`src/routes/[.]well-known.apple-app-site-association.ts`, team EVRLP399V6). The copy in `well-known/` here is the reference.
+- `assetlinks.json`: still a template. It needs the SHA-256 fingerprints of the Play app signing key and the upload key (Play Console → Setup → App signing), then gets served the same way.
 
 ## Push notifications
 
