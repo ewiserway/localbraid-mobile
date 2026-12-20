@@ -1,5 +1,5 @@
 # Values come from fastlane/.env on Erika's Mac (gitignored). See README.
-app_identifier("com.localbraid.app")
+app_identifier("com.mobiloud.LocalBraid") # iOS: the existing App Store listing (old MobiLoud app). Android stays com.localbraid.app.
 apple_id(ENV["APPLE_ID"])
 team_id(ENV["APPLE_TEAM_ID"])
 json_key_file(ENV["PLAY_JSON_KEY_PATH"])
