@@ -9,7 +9,7 @@ The App Store and Google Play apps for LocalBraid. This is a [Capacitor](https:/
 | | |
 |---|---|
 | App name | LocalBraid |
-| Bundle ID / package | `com.localbraid.app` (permanent once the app is created in App Store Connect / Play Console) |
+| Bundle ID / package | iOS `com.mobiloud.LocalBraid` (the existing "LocalBraid" App Store listing from the old MobiLoud app; new build ships as version 2.0). Android `com.localbraid.app`. Both are permanent. |
 | Loads | `https://localbraid.com` (set `APP_URL` to test another host) |
 | Capacitor | 9.2 (needs Node 24+) |
 | iOS minimum | 16.0 |

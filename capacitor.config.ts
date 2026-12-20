@@ -10,7 +10,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 const APP_URL = process.env.APP_URL ?? "https://localbraid.com";
 
 const config: CapacitorConfig = {
-  appId: "com.localbraid.app", // Bundle ID / package name. Permanent once the app is created in the stores.
+  appId: "com.localbraid.app", // Android package name. iOS bundle ID is com.mobiloud.LocalBraid (set in Xcode) so it updates the existing App Store listing.
   appName: "LocalBraid",
   webDir: "www", // Offline fallback only; the app loads APP_URL.
   server: {
