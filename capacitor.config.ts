@@ -4,10 +4,10 @@ import type { CapacitorConfig } from "@capacitor/cli";
  * The app opens the live LocalBraid site. Web changes (Lovable / GitHub main) reach the app
  * without a store update; only native changes (icon, plugins, permissions) need a new build.
  *
- * APP_URL: beta.localbraid.com until launch, then https://localbraid.com.
- * Build for production with:  APP_URL=https://localbraid.com npx cap sync
+ * APP_URL: https://localbraid.com (override to test, e.g. APP_URL=https://beta.localbraid.com).
+ * Production builds need no APP_URL: npx cap sync
  */
-const APP_URL = process.env.APP_URL ?? "https://beta.localbraid.com";
+const APP_URL = process.env.APP_URL ?? "https://localbraid.com";
 
 const config: CapacitorConfig = {
   appId: "com.localbraid.app", // Bundle ID / package name. Permanent once the app is created in the stores.

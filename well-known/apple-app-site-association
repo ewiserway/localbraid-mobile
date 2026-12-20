@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TEAMID.com.localbraid.app"],
+        "appIDs": ["EVRLP399V6.com.localbraid.app"],
         "components": [
           { "/": "/admin*", "exclude": true },
           { "/": "/*" }
