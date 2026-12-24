@@ -19,14 +19,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- App Links: localbraid.com links open in the app. Needs /.well-known/assetlinks.json on each host (see README). -->
+            <!-- App Links: localbraid.com links open in the app. Only localbraid.com: www and beta 301-redirect there, so Google cannot verify them. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="localbraid.com" />
-                <data android:scheme="https" android:host="www.localbraid.com" />
-                <data android:scheme="https" android:host="beta.localbraid.com" />
             </intent-filter>
         </activity>
 
